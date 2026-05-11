@@ -1,0 +1,140 @@
+openapi: 3.0.0
+info: 
+  title: documentation for group
+  version: 1.0.0
+  description: group documentation for splita
+paths: 
+  /api/v1/group:
+    post:
+      summary: this end point is to create a group
+      tags: [group]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - groupName
+                - contributionAmount
+                - contributionFreq
+                - payoutFreq
+                - describeGroup
+                - totalMembers
+              properties:
+                groupName:
+                  type: string
+                  example: Grand style
+                contributionAmount: 
+                  type: string
+                  example: 5000
+                contributionFreq: 
+                  type: string
+                  enum: [daily, weekly, monthly]
+                  example: daily
+                payoutFreq: 
+                  type: string
+                  enum: [daily, weekly, monthly]
+                  example: daily
+                describeGroup: 
+                  type: string
+                  example: pay 5000 to pack 200000
+                totalMembers:
+                  type: string
+      responses: 
+        "201":
+          description: user successfully created
+        "400":
+          description: something went wrong
+
+
+    get:
+      summary: this end point is to get all group 
+      tags: [group]
+      security: 
+        - bearerAuth: []
+      responses: 
+        "201":
+          description: All groups found
+        "400":
+          description: something went wrong
+
+  /api/v1/group/oneGroup/{id}:
+    get:
+      summary: this end point is to retrieve one group 
+      tags: [group]
+      parameters:
+        - in: path
+          name: id
+      security: 
+        - bearerAuth: []
+      responses: 
+        "201":
+          description: One group retrieved successfully
+        "400":
+          description: something went wrong
+
+  /api/v1/users/:id:
+    put:
+      summary: this end point is for updating password
+      parameters:
+        - in: path
+          name: id 
+      tags: [users]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - bankName
+                - accountNumber
+                - profilePicture
+              properties:
+                bankName: 
+                  type: string
+                accountNumber: 
+                  type: string
+                profilePicture:
+                  type: string
+                  format: binary
+      responses: 
+        "201":
+          description: otp verified successfully
+        "400":
+          description: something went wrong
+
+  /api/v1/change-password:
+    post:
+      summary: this end point is for changing password 
+      tags: [users]
+      security: 
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - newPassword
+                - oldPassword
+                - confirmPassword
+              properties:
+                newPassword: 
+                  type: string
+                  example: Johndoe234
+                oldPassword: 
+                  type: string
+                confirmPassword:
+                  type: string
+                  example: Johndoe234
+      responses: 
+        "201":
+          description: otp verified successfully
+        "400":
+          description: something went wrong
+

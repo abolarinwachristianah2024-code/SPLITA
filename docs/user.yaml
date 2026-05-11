@@ -1,0 +1,204 @@
+openapi: 3.0.0
+info: 
+  title: documentation for user
+  version: 1.0.0
+  description: user documentation for splita
+paths: 
+  /api/v1/user:
+    post:
+      summary: this end point is to create a user
+      tags: [users]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - fullname
+                - phone
+              properties:
+                fullname:
+                  type: string
+                  example: john deo
+                email: 
+                  type: string
+                  example: johndoe@gmail.com
+                phone: 
+                  type: string
+                  example: 09183748577
+                password: 
+                  type: string
+      responses: 
+        "201":
+          description: user successfully created
+        "400":
+          description: something went wrong
+
+
+  /api/v1/login:
+    post:
+      summary: this end point is to login a user 
+      tags: [users]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email: 
+                  type: string
+                  example: johndoe@gmail.com
+                password: 
+                  type: string
+      responses: 
+        "201":
+          description: login successful
+        "400":
+          description: something went wrong
+
+  /api/v1/user/check:
+    post:
+      summary: this end point is to verify users 
+      tags: [users]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - otp
+              properties:
+                email: 
+                  type: string
+                  example: johndoe@gmail.com
+                otp: 
+                  type: string
+      responses: 
+        "201":
+          description: otp verified successfully
+        "400":
+          description: something went wrong
+
+  /api/v1/forgot-password:
+    post:
+      summary: this end point is for forgotten password 
+      tags: [users]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email: 
+                  type: string
+                  example: johndoe@gmail.com
+      responses: 
+        "201":
+          description: otp verified successfully
+        "400":
+          description: something went wrong
+
+  /api/v1/reset-password:
+    post:
+      summary: this end point is for resetting password 
+      tags: [users]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+                - confirmpassword
+                - otp
+              properties:
+                email: 
+                  type: string
+                  example: johndoe@gmail.com
+                password: 
+                  type: string
+                confirmpassword: 
+                  type: string
+                otp:
+                  type: string
+      responses: 
+        "201":
+          description: otp verified successfully
+        "400":
+          description: something went wrong
+
+  /api/v1/users/{id}:
+    put:
+      summary: this end point is for updating password
+      parameters:
+        - in: path
+          name: id 
+      tags: [users]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - bankName
+                - accountNumber
+                - profilePicture
+              properties:
+                bankName: 
+                  type: string
+                accountNumber: 
+                  type: string
+                profilePicture:
+                  type: string
+                  format: binary
+      responses: 
+        "201":
+          description: otp verified successfully
+        "400":
+          description: something went wrong
+
+  /api/v1/change-password:
+    post:
+      summary: this end point is for changing password 
+      tags: [users]
+      security: 
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - newPassword
+                - oldPassword
+                - confirmPassword
+              properties:
+                newPassword: 
+                  type: string
+                  example: Johndoe234
+                oldPassword: 
+                  type: string
+                confirmPassword:
+                  type: string
+                  example: Johndoe234
+      responses: 
+        "201":
+          description: otp verified successfully
+        "400":
+          description: something went wrong
+
